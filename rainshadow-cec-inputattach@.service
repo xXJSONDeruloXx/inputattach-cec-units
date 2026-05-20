@@ -1,6 +1,6 @@
 [Unit]
-BindsTo=dev-%I.device
-After=dev-%I.device
+BindsTo=dev-%i.device
+After=dev-%i.device
 Description=inputattach for rainshadow-cec device on %I
 
 [Service]
