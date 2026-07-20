@@ -1,0 +1,21 @@
+#!/bin/sh
+
+set -eu
+
+tty_path=$(udevadm info --query=path --name="/dev/$1")
+attempt=0
+
+while [ "$attempt" -lt 5 ]; do
+    for cec in /dev/cec*; do
+        [ -e "$cec" ] || continue
+        cec_path=$(udevadm info --query=path --name="$cec") || continue
+        case "$cec_path" in
+            "$tty_path"/serio*/cec*) exit 0 ;;
+        esac
+    done
+    attempt=$((attempt + 1))
+    sleep 1
+done
+
+echo "Timed out waiting for Pulse-Eight CEC device on $1" >&2
+exit 1
